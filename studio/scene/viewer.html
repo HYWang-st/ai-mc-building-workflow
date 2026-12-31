@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实景沙盘</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e0e6dd;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#173934;--tea:#145b50;--line:#204b4126}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;background:linear-gradient(#a5cbd8,#deebe7 45%,#d3d9cc 100%);touch-action:none;outline:none}
+.panel{position:fixed;box-shadow:0 6px 24px #1538371c;border-radius:15px;background:#fbfaf3f5;border:1px solid #fff9;padding:15px}
+header{left:20px;top:20px;width:228px}
+small{font-size:12px;color:#52716a;display:block}
+h1{font-size:23px;margin:2px 0 6px;font-weight:650;line-height:1.3}
+h1 span{font-size:13px;font-weight:500;color:#62817b;margin-left:12px}
+#views{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:12px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:#ffffff85;border-radius:7px;padding:5px 7px;cursor:pointer;font-size:13px}
+button.on,button:hover{color:white;background:var(--tea);border-color:var(--tea)}
+#views button:last-child{grid-column:span 2}
+#place{left:20px;bottom:20px;width:300px}
+#map{width:100%;display:block;cursor:crosshair;margin:8px 0;border-radius:6px;max-height:200px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:6px}
+#panel{right:20px;bottom:20px;width:250px}
+input{accent-color:#166357;margin:0;vertical-align:middle}
+input[type=range]{display:block;width:100%;margin:10px 0}
+input[type=number]{width:100%;min-width:0;font:14px ui-monospace,monospace;text-align:center;padding:7px 1px;border:1px solid var(--line);border-radius:6px;background:#ffffffbc;appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+label{font-size:13px;cursor:pointer}
+hr{border:0;border-bottom:1px solid var(--line);margin:11px 0}
+#read{font:13px/1.45 ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-line;max-height:125px;overflow:auto}
+#help{position:fixed;top:20px;right:20px;background:#173d38ea;border-radius:10px;color:#fbfaf2;padding:9px 15px;font-size:12px}
+#loading{left:50%;top:50%;transform:translate(-50%,-50%);padding:20px 30px}
+.clean .ui{display:none}
+#hide{display:none} .clean #hide{display:block;position:fixed;right:15px;top:15px;background:#fbfaf3c9;color:#245043}
+body.photo #hide{display:none}
+@media(max-width:830px),(max-height:620px){
+#help,#place small,#info,header small{display:none}header{top:8px;left:8px;right:8px;width:auto}h1{font-size:17px;margin:0}#views{display:flex;overflow:auto;margin-top:6px}#views button{flex-shrink:0} .panel{padding:9px}
+#panel{bottom:8px;right:8px;width:min(220px,56%)}#place{bottom:8px;left:8px;width:min(235px,39%)}#place .row{font-size:11px}#map{margin:4px 0}#read{max-height:70px;font-size:11px}button{padding:4px}#hide{display:block;position:fixed;right:18px;top:12px;background:#ecf1e8;color:#173934;font-size:11px}}
+</style>
+<canvas id="scene"></canvas>
+<header class="panel ui"><small>建筑工作室　 /　实景勘测</small><h1 id="name"></h1><small id="dims"></small><div id="views"></div></header>
+<div id="help" class="ui">拖动环视　右键平移　滚轮缩放　单击查点　双击聚焦　H 隐藏</div>
+<section id="place" class="panel ui"><div class="row"><b id="title"></b><small>北 ↑　点击定位</small></div>
+<canvas width="660" height="330" id="map"></canvas>
+<small id="bounds"></small><small>灰底无可见表面，底界网格不代表地面</small>
+</section>
+<section id="panel" class="panel ui">
+<div class="row"><b>水平剖切</b><button id="inc" title="提高一层">＋</button><button id="dec" title="降低一层">−</button><button id="full">全高</button></div>
+<input type="range" id="cut" aria-label="保留到世界 Y">
+<div class="row"><b id="cuttext"></b><label><input type="checkbox" id="water" checked> 水</label><label><input type="checkbox" id="leaves" checked> 树叶</label><label><input type="checkbox" id="plants" checked> 草花</label></div>
+<div class="row" style="margin-top:9px"><label><input type="checkbox" id="datum" checked> <span id="baseLabel"></span></label><button id="example">剖面示例</button></div>
+<hr>
+<div class="row"><b>世界 XYZ</b><small>输入坐标或单击方块</small></div>
+<form class="row" style="margin:8px 0" id="coords"><input id="cx" aria-label="X" type="number" required><input id="cy" aria-label="Y" type="number" required><input id="cz" aria-label="Z" type="number" required><button style="flex-shrink:0">定位</button></form>
+<div id="read">单击模型查看方块及其属性</div>
+<small id="info" style="margin-top:8px"></small>
+</section>
+<button id="hide">切换界面</button>
+<div class="panel" id="loading">正在解压实景数据…</div>
+<script>@@ENGINE@@</script>
+<script>
+const D=@@DATA@@, bytes='@@BYTES@@', mapImage=new Image();mapImage.src='data:image/png;base64,@@MAP@@';
+@@JS@@
+</script></html>

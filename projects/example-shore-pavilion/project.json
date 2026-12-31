@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "id": "example-shore-pavilion",
+  "name": "示例 · 雪岸听涛亭",
+  "mode": "new",
+  "version": "26.3",
+  "dataVersion": 5023,
+  "seed": "20260101",
+  "dimension": "overworld",
+  "world": "示例存档 · 主世界",
+  "coords": null,
+  "stage": "exported",
+  "createdAt": "2026-12-31T16:56:31+08:00",
+  "updatedAt": "2026-12-31T17:02:37+08:00",
+  "example": true,
+  "survey": {
+    "box": [
+      -256,
+      -256,
+      512,
+      512
+    ],
+    "window": 65,
+    "sampledAt": "2026-12-31T16:56:49+08:00",
+    "sitesFile": "survey/sites.json",
+    "report": "survey/选址报告.md",
+    "map": "survey/地形图.png",
+    "candidateCount": 6
+  },
+  "site": {
+    "letter": "A",
+    "name": "A 号 · 积雪针叶林",
+    "x": -32,
+    "y": 62,
+    "z": -192,
+    "window": 65,
+    "relief": 2,
+    "biome": "snowy_taiga",
+    "score": 91.5,
+    "summary": "65×65 窗，台面 Y62，高差 2，水域 20.1%，树冠 0.0%，积雪针叶林，距 冷水海底废墟 约 98 格"
+  },
+  "design": {
+    "entry": "design/design.py",
+    "name": "雪岸听涛亭",
+    "description": "17×11×13 石基木亭：深板岩四坡顶覆雪、樱桃叶檐角，正面（南侧）三格门洞，地面层局部 Y=0",
+    "size": [
+      17,
+      11,
+      13
+    ],
+    "blocks": 1026
+  },
+  "confirmation": {
+    "at": "2026-12-31T16:57:26+08:00",
+    "version": "v1",
+    "note": "示例：沙盘看稿通过"
+  },
+  "exports": [
+    {
+      "file": "litematic/雪岸听涛亭.litematic",
+      "at": "2026-12-31T16:57:29+08:00",
+      "sha256": "a26d34b68c2cf8c44a00762b8577d17541928294424a0a340dda4c6fb3ddea04",
+      "blocks": 1026,
+      "size": [
+        17,
+        11,
+        13
+      ],
+      "version": "26.3"
+    }
+  ],
+  "notes": []
+}

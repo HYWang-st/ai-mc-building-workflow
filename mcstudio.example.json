@@ -1,0 +1,12 @@
+{
+  "_说明": "复制为本机 mcstudio.json 后按需修改；不需要的项整行删掉即可自动探测。环境变量 MC_VERSION / MC_GAME / MC_JAVA_BIN / MC_CLIENT_JAR / MC_META_JSON 优先于本文件。",
+  "version": "26.3",
+  "prism_home": "",
+  "game": "",
+  "java_bin": "",
+  "client_jar": "",
+  "meta": "",
+  "litematica_jar": "",
+  "malilib_jar": "",
+  "author": "AI MC Building Workflow"
+}

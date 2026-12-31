@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-31T16:57:05+08:00",
+  "seed": "20260101",
+  "version": "26.3",
+  "dimension": "overworld",
+  "box": [
+    -256,
+    -256,
+    512,
+    512
+  ],
+  "window": 65,
+  "step": 16,
+  "note": "候选点由平坦度、水域占比、树冠占比综合评分；坐标为推算地形，不代表服务器内实测。",
+  "sites": [
+    {
+      "letter": "A",
+      "x": -32,
+      "z": -192,
+      "centerX": 0,
+      "centerZ": -160,
+      "window": 65,
+      "surfaceY": 62,
+      "p05Y": 62,
+      "p95Y": 63,
+      "relief": 2,
+      "slope": 0.02,
+      "waterPct": 20.1,
+      "treePct": 0.0,
+      "biome": "snowy_taiga",
+      "biomeMix": {
+        "beach": 0.021,
+        "frozen_ocean": 0.038,
+        "frozen_river": 0.453,
+        "river": 0.087,
+        "snowy_beach": 0.121,
+        "snowy_taiga": 0.194,
+        "stony_shore": 0.069,
+        "taiga": 0.017
+      },
+      "nearestStructure": {
+        "id": "冷水海底废墟",
+        "distance": 98.5
+      },
+      "distanceToCenter": 160.0,
+      "score": 91.5,
+      "name": "A 号 · 积雪针叶林",
+      "summary": "65×65 窗，台面 Y62，高差 2，水域 20.1%，树冠 0.0%，积雪针叶林，距 冷水海底废墟 约 98 格"
+    },
+    {
+      "letter": "B",
+      "x": 96,
+      "z": -160,
+      "centerX": 128,
+      "centerZ": -128,
+      "window": 65,
+      "surfaceY": 75,
+      "p05Y": 70,
+      "p95Y": 82,
+      "relief": 16,
+      "slope": 1.89,
+      "waterPct": 0.0,
+      "treePct": 2.4,
+      "biome": "snowy_taiga",
+      "biomeMix": {
+        "snowy_taiga": 0.979,
+        "stony_shore": 0.021
+      },
+      "nearestStructure": {
+        "id": "废弃矿井",
+        "distance": 108.3
+      },
+      "distanceToCenter": 181.0,
+      "score": 62.4,
+      "name": "B 号 · 积雪针叶林",
+      "summary": "65×65 窗，台面 Y75，高差 16，水域 0.0%，树冠 2.4%，积雪针叶林，距 废弃矿井 约 108 格"
+    },
+    {
+      "letter": "C",
+      "x": 64,
+      "z": -80,
+      "centerX": 96,
+      "centerZ": -48,
+      "window": 65,
+      "surfaceY": 70,
+      "p05Y": 67,
+      "p95Y": 76,
+      "relief": 26,
+      "slope": 0.57,
+      "waterPct": 0.0,
+      "treePct": 4.7,
+      "biome": "stony_shore",
+      "biomeMix": {
+        "snowy_taiga": 0.114,
+        "stony_shore": 0.813,
+        "taiga": 0.073
+      },
+      "nearestStructure": {
+        "id": "古迹废墟",
+        "distance": 85.4
+      },
+      "distanceToCenter": 107.3,
+      "score": 61.8,
+      "name": "C 号 · 石岸",
+      "summary": "65×65 窗，台面 Y70，高差 26，水域 0.0%，树冠 4.7%，石岸，距 古迹废墟 约 85 格"
+    },
+    {
+      "letter": "D",
+      "x": 144,
+      "z": -256,
+      "centerX": 176,
+      "centerZ": -224,
+      "window": 65,
+      "surfaceY": 79,
+      "p05Y": 73,
+      "p95Y": 86,
+      "relief": 20,
+      "slope": 1.93,
+      "waterPct": 0.0,
+      "treePct": 2.7,
+      "biome": "grove",
+      "biomeMix": {
+        "grove": 0.557,
+        "snowy_taiga": 0.443
+      },
+      "nearestStructure": {
+        "id": "废弃矿井",
+        "distance": 33.4
+      },
+      "distanceToCenter": 284.9,
+      "score": 58.0,
+      "name": "D 号 · 雪林",
+      "summary": "65×65 窗，台面 Y79，高差 20，水域 0.0%，树冠 2.7%，雪林，距 废弃矿井 约 33 格"
+    },
+    {
+      "letter": "E",
+      "x": 64,
+      "z": -224,
+      "centerX": 96,
+      "centerZ": -192,
+      "window": 65,
+      "surfaceY": 75,
+      "p05Y": 69,
+      "p95Y": 82,
+      "relief": 21,
+      "slope": 1.98,
+      "waterPct": 0.0,
+      "treePct": 1.6,
+      "biome": "snowy_taiga",
+      "biomeMix": {
+        "snowy_taiga": 0.986,
+        "stony_shore": 0.014
+      },
+      "nearestStructure": {
+        "id": "废弃矿井",
+        "distance": 64.8
+      },
+      "distanceToCenter": 214.7,
+      "score": 57.2,
+      "name": "E 号 · 积雪针叶林",
+      "summary": "65×65 窗，台面 Y75，高差 21，水域 0.0%，树冠 1.6%，积雪针叶林，距 废弃矿井 约 64 格"
+    },
+    {
+      "letter": "F",
+      "x": 48,
+      "z": 80,
+      "centerX": 80,
+      "centerZ": 112,
+      "window": 65,
+      "surfaceY": 63,
+      "p05Y": 62,
+      "p95Y": 72,
+      "relief": 17,
+      "slope": 0.9,
+      "waterPct": 20.9,
+      "treePct": 24.1,
+      "biome": "stony_shore",
+      "biomeMix": {
+        "cold_ocean": 0.014,
+        "forest": 0.526,
+        "stony_shore": 0.46
+      },
+      "nearestStructure": {
+        "id": "古迹废墟",
+        "distance": 159.0
+      },
+      "distanceToCenter": 137.6,
+      "score": 55.7,
+      "name": "F 号 · 石岸",
+      "summary": "65×65 窗，台面 Y63，高差 17，水域 20.9%，树冠 24.1%，石岸，距 古迹废墟 约 159 格"
+    }
+  ]
+}

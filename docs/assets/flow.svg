@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 236" width="1200" height="236">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif; }
+      .n { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #7d9a97; }
+      .h { font-size: 17px; font-weight: 700; fill: #143f46; }
+      .d { font-size: 11.5px; fill: #5b7777; }
+      .card { fill: #ffffff; stroke: #d9e6e1; stroke-width: 1.5; }
+      .arrow { fill: none; stroke: #9db5b1; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+      .g5 .n { fill: #9fe0d6; } .g5 .h { fill: #ffffff; } .g5 .d { fill: #d5f0eb; }
+      .g6 .n { fill: #b07a3c; } .g6 .h { fill: #6f4315; } .g6 .d { fill: #8a6843; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="1200" height="236" rx="22" fill="#f7f5ef"/>
+  <g class="t">
+    <g transform="translate(39,40)">
+      <rect class="card" width="128" height="156" rx="16"/>
+      <text class="n" x="15" y="27">01</text>
+      <text class="h" x="15" y="76">版本 · 种子</text>
+      <text class="d" x="15" y="112">DataVersion</text>
+      <text class="d" x="15" y="132">维度 · 坐标</text>
+    </g>
+    <path class="arrow" d="M171 112 l6 6 -6 6"/>
+    <g transform="translate(181,40)">
+      <rect class="card" width="128" height="156" rx="16"/>
+      <text class="n" x="15" y="27">02</text>
+      <text class="h" x="15" y="76">离线勘探</text>
+      <text class="d" x="15" y="112">读客户端世界生成</text>
+      <text class="d" x="15" y="132">512² 滑窗采样</text>
+    </g>
+    <path class="arrow" d="M313 112 l6 6 -6 6"/>
+    <g transform="translate(323,40)">
+      <rect class="card" width="128" height="156" rx="16"/>
+      <text class="n" x="15" y="27">03</text>
+      <text class="h" x="15" y="76">自动选址</text>
+      <text class="d" x="15" y="112">滑窗评分排名</text>
+      <text class="d" x="15" y="132">地形图 + 报告</text>
+    </g>
+    <path class="arrow" d="M455 112 l6 6 -6 6"/>
+    <g transform="translate(465,40)">
+      <rect class="card" width="128" height="156" rx="16"/>
+      <text class="n" x="15" y="27">04</text>
+      <text class="h" x="15" y="76">方块设计</text>
+      <text class="d" x="15" y="112">design.py 设计源</text>
+      <text class="d" x="15" y="132">固定种子可复现</text>
+    </g>
+    <path class="arrow" d="M597 112 l6 6 -6 6"/>
+    <g class="g5" transform="translate(607,40)">
+      <rect width="128" height="156" rx="16" fill="#0d766e"/>
+      <text class="n" x="15" y="27" fill="#9fe0d6">05</text>
+      <text class="h" x="15" y="76" fill="#ffffff">沙盘看稿</text>
+      <text class="d" x="15" y="112" fill="#d5f0eb">Studio 3D 交互</text>
+      <text class="d" x="15" y="132" fill="#d5f0eb">确认前不出投影</text>
+    </g>
+    <path class="arrow" d="M739 112 l6 6 -6 6"/>
+    <g class="g6" transform="translate(749,40)">
+      <rect width="128" height="156" rx="16" fill="#fff6e9" stroke="#efc391" stroke-width="1.5"/>
+      <text class="n" x="15" y="27" fill="#b07a3c">06</text>
+      <text class="h" x="15" y="76" fill="#6f4315">用户确认</text>
+      <text class="d" x="15" y="112" fill="#8a6843">确认当前沙盘版本</text>
+      <text class="d" x="15" y="132" fill="#8a6843">mc.py confirm</text>
+    </g>
+    <path class="arrow" d="M881 112 l6 6 -6 6"/>
+    <g transform="translate(891,40)">
+      <rect class="card" width="128" height="156" rx="16"/>
+      <text class="n" x="15" y="27">07</text>
+      <text class="h" x="15" y="76">正式投影</text>
+      <text class="d" x="15" y="112">.litematic 输出</text>
+      <text class="d" x="15" y="132">离线读回校验</text>
+    </g>
+    <path class="arrow" d="M1023 112 l6 6 -6 6"/>
+    <g transform="translate(1033,40)">
+      <rect class="card" width="128" height="156" rx="16"/>
+      <text class="n" x="15" y="27">08</text>
+      <text class="h" x="15" y="76">游戏内放置</text>
+      <text class="d" x="15" y="112">放置说明与坐标</text>
+      <text class="d" x="15" y="132">Litematica 对齐</text>
+    </g>
+  </g>
+</svg>

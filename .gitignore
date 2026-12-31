@@ -1,0 +1,28 @@
+# 个人作品与本地资料（不进入公共仓库）
+/建筑/
+/模组/
+
+# 绑定个人项目的旧版脚本与文档（保留在本机，不公开）
+/studio/survey.py
+/studio/catalog.py
+/studio/build_bay.py
+/studio/sandbox_bay.py
+/studio/地形勘测.md
+/studio/survey-requirements.txt
+/studio/sandbox/test.cjs
+
+# 用户项目：仓库只保留模板与示例，其余项目都在本机
+/projects/*
+!/projects/_template/
+!/projects/example-shore-pavilion/
+
+# 缓存、代理工作区与本机配置
+.cache/
+.workbuddy/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+mcstudio.json
+AGENTS.local.md
+*.miora

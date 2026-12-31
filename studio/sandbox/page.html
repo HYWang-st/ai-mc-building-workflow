@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio 3D · AI 建筑沙盘</title><style>@@style.css@@</style></head>
+<body>
+<div id="stage"></div>
+<div class="ui">
+<header>
+ <div class="brand"><svg viewBox="0 0 42 44" width="38" height="42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M21 2 39 12 21 22 3 12Z M3 12V32L21 42 39 32V12 M21 22V42 M3 22 21 32 39 22"/></svg><b>Studio <i>3D</i></b><small>1.0</small></div>
+ <div class="project" id="project"></div><div class="spacer"></div>
+ <button id="theme" title="白天或夜景">夜景</button>
+ <button id="save" title="导出可再次载入的本地 JSON">保存布局</button>
+ <button id="shot" class="primary">拍摄 PNG</button>
+</header>
+<aside id="panel" class="card">
+ <div class="row heading">场景图层<span class="spacer"></span><button id="fold" title="收起面板">−</button></div>
+ <div class="contents">
+ <div class="row"><label for="cut">水平剖切</label><span class="spacer"></span><button id="resetCut">关闭</button></div>
+ <input id="cut" type="range" min="-64" max="320" value="320">
+ <div class="row">显示精度<select id="quality"><option value="low">流畅</option><option value="auto" selected>均衡</option><option value="high">精细</option></select></div>
+ <div class="separator"></div>
+ <div class="row heading">模型<span id="count"></span><span class="spacer"></span><button id="add" class="plus">＋ 导入</button></div>
+ <input hidden type="file" multiple id="files" accept=".litematic,.json">
+ <div class="hint" id="hint">拖入 .litematic 投影或布局 JSON</div>
+ <div id="models"></div>
+ <div id="detail" hidden>
+ <div class="separator"></div><div class="row"><b id="modelname"></b><span class="spacer"></span><button id="focus">聚焦</button></div>
+ <div id="info"></div>
+ <div id="editor" hidden>
+ <div class="xyz"><label>X<input type="number" id="x"></label><label>Y<input type="number" id="y"></label><label>Z<input type="number" id="z"></label></div>
+ <div class="row"><button id="rotate">转 90°</button><button id="apply" class="primary">应用坐标</button><button id="delete">移除</button></div>
+ </div></div></div>
+</aside>
+<div id="compass" class="card"><div id="arrow">↑</div><b>N</b></div>
+<div class="dock card"><button id="home" title="回到首个机位">⌂</button><select id="views" aria-label="预设机位"></select><button id="fly">自由飞行</button><button id="help">?</button></div>
+<div id="readout"><span id="xyz"></span><span id="stats"></span></div>
+<div id="keyhelp" class="card" hidden>
+<b>逛一逛沙盘</b><p>左键旋转，右键平移，滚轮缩放。单击模型查看详情，双击聚焦。</p>
+<p>飞行时按住左键看向四周，WASD 移动，Q / E 下降与上升。Shift 加速，Esc 退出。</p>
+<p>H 隐藏或恢复界面。导入投影后可设置原点与朝向，保存布局会保留投影和当前机位。</p></div>
+<div id="toast" hidden></div></div>
+<div id="splash"><b>Studio 3D</b><span id="loading">正在整理场景与模型…</span></div>
+<script id="data" type="application/json">@@DATA@@</script>
+<!-- @@THREE-LICENSE.txt@@ -->
+<script>@@engine.min.js@@</script>
+<script>
+'use strict';
+const DATA=JSON.parse(document.getElementById('data').textContent);
+@@blocks.js@@
+@@terrain.js@@
+@@viewer.js@@
+</script></body></html>
