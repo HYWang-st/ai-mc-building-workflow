@@ -4,7 +4,7 @@
 
 # AI 自动 MC 建筑工作流
 
-**把游戏版本和种子交给 AI，剩下的按阶段走完：离线勘探 → 自动选址 → 方块设计 → 交互沙盘 → 确认 → 投影 → 游戏内放置。**
+**游戏版本 + 种子交给 AI，剩下的按阶段走完：离线勘探 → 自动选址 → 方块设计 → 3D 沙盘看稿 → 确认 → 整城投影 → 游戏内落成。**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-0d766e.svg)](LICENSE)
 [![Minecraft Java 26.3](https://img.shields.io/badge/Minecraft%20Java-26.3-0d766e.svg)](#版本与边界)
@@ -12,11 +12,127 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3b6f8f.svg)](#快速开始)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-e08a3c.svg)](#贡献与约定)
 
-[**快速开始**](#快速开始) · [**把仓库交给你的 AI**](#把仓库交给你的-ai) · [**工作流程**](#工作流程) · [**可视化面板**](#可视化面板) · [**示例项目**](#示例项目) · [**文档索引**](#文档索引)
+<a href="https://hywang-st.github.io/ai-mc-building-workflow/demo/jungle-city.html"><img src="https://img.shields.io/badge/%E2%96%B6%20%E6%89%93%E5%BC%80%203D%20%E6%B2%99%E7%9B%98-0d766e?style=for-the-badge&labelColor=071917" alt="打开 3D 沙盘"></a>
+<a href="https://hywang-st.github.io/ai-mc-building-workflow/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E5%B1%95%E5%8E%85-1f5a53?style=for-the-badge" alt="项目展厅"></a>
+<a href="#快速开始"><img src="https://img.shields.io/badge/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B-e08a3c?style=for-the-badge" alt="快速开始"></a>
 
-<img src="docs/assets/panel.png" alt="可视化项目面板" width="100%">
+[案例展示](#案例展示) · [这是什么](#这是什么) · [快速开始](#快速开始) · [把仓库交给你的 AI](#把仓库交给你的-ai) · [工作流程](#工作流程) · [可视化面板](#可视化面板) · [示例项目](#示例项目) · [文档索引](#文档索引)
 
 </div>
+
+<table>
+  <tr>
+    <td width="33.33%"><img src="docs/assets/jungle/game-day.jpg" alt="游戏内实拍：白昼的树冠步道"></td>
+    <td width="33.33%"><img src="docs/assets/jungle/game-dusk.jpg" alt="游戏内实拍：黄昏的树冠桥网与落日"></td>
+    <td width="33.33%"><img src="docs/assets/jungle/game-night.jpg" alt="游戏内实拍：入夜的万家灯火与飞艇"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>白昼 · 树冠步道</sub></td>
+    <td align="center"><sub>黄昏 · 树冠桥网与落日</sub></td>
+    <td align="center"><sub>入夜 · 万家灯火</sub></td>
+  </tr>
+</table>
+<p align="center"><sub>游戏内实拍 · Minecraft Java 26.3 客户端 · 2026-12-26 · 翠境 · 双汊林湾（整城 R5）</sub></p>
+
+## 案例展示
+
+> **翠境 · 双汊林湾** —— 按本流程从零走完的真实项目（新建）：一行种子 → 448 × 448 格离线勘探 → 四处河岸选址 → 整城方块设计 → 交互沙盘看稿 → 确认 → 整城投影 → 游戏内落成。
+
+<p align="center">
+  <a href="https://hywang-st.github.io/ai-mc-building-workflow/demo/jungle-city.html"><img src="docs/assets/jungle/city-sandbox.jpg" width="100%" alt="整城 3D 沙盘 · 点击在线打开"></a>
+</p>
+<p align="center"><sub>▲ 点图直接打开 3D 整城沙盘 · 单文件离线 HTML · 47 处景点 / 44 个功能层 / 89 块牌 / 33 处建筑标志</sub></p>
+
+| 448 × 448 格核心区勘探 | 400 × 368 × 285 格整城 | 24 栋主楼 · 44 个功能层 | 18 座树站 · 26 段树冠桥 | 89 块门牌路牌 | 47 处景点定位 |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 初筛 1,048,576 个样点 → 4 处河岸候选 | Y 35…319，整城投影 R5 | 1,463,719 格非空气 + 9,382,204 格空气 | 云鲸号 104 × 46 × 64，客舱 16 床 | 29 悬挂 + 60 普通，写入投影 | 33 处建筑标志可近看 |
+
+### ① 离线勘探与自动选址
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/jungle/map-full.jpg" width="100%" alt="双汊林湾全域地形定位图"></td>
+    <td width="50%"><img src="docs/assets/jungle/map-sites.jpg" width="100%" alt="四处河岸候选地对照图"></td>
+  </tr>
+  <tr>
+    <td valign="top"><sub><b>全域定位图</b> · 周边 1024 × 1024 格地形重采；深绿为丛林、黄绿为竹林，金框是 448 × 448 核心区，金点为西岸起步地。</sub></td>
+    <td valign="top"><sub><b>四址对照</b> · A / B / C / D 四处河岸候选，标出起步地、样区、2×2 粗树干、水域与遗迹；最终选定 C 区双汊林湾。</sub></td>
+  </tr>
+</table>
+
+### ② 3D 沙盘 · 多层级、多功能
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/jungle/city-floor.jpg" width="100%" alt="整城沙盘按楼层查看并切换到剖面"></td>
+    <td width="50%"><img src="docs/assets/jungle/terrain-layers.jpg" width="100%" alt="地形沙盘关闭树冠并拉低剖切上限"></td>
+  </tr>
+  <tr>
+    <td valign="top"><sub><b>进层看功能</b> · 44 个功能楼层可选「室内 / 剖面 / 外观」；剖面默认切在楼层上方，高度滑块可拖。</sub></td>
+    <td valign="top"><sub><b>图层与剖切</b> · 地形沙盘的树冠 / 树干与竹 / 水面 / 藤蔓独立开关；剖切上限拖到 Y70，林下地表与河床立刻显现。</sub></td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td width="50%"><img src="docs/assets/jungle/city-night.jpg" width="100%" alt="整城沙盘夜景模式"></td>
+    <td width="50%"><img src="docs/assets/jungle/city-ship-ui.jpg" width="100%" alt="整城沙盘云鲸号飞艇机位"></td>
+  </tr>
+  <tr>
+    <td valign="top"><sub><b>夜景模式</b> · 一键切换日夜，灯笼、菌光体与窗格亮起；原生林、水面、绿化与倒影分别可关。</sub></td>
+    <td valign="top"><sub><b>飞艇 · 登艇视角</b> · 「飞艇 / 客舱 / 驾驶室 / 双层剖面」各有专属机位；客舱 16 个床位，内梯直上观景甲板。</sub></td>
+  </tr>
+</table>
+
+### ③ 多角度画廊
+
+<table>
+  <tr>
+    <td width="33.33%"><img src="docs/assets/jungle/city-overview.jpg" alt="整城鸟瞰"></td>
+    <td width="33.33%"><img src="docs/assets/jungle/city-balloons.jpg" alt="三色热气球"></td>
+    <td width="33.33%"><img src="docs/assets/jungle/city-airship.jpg" alt="云鲸号飞艇"></td>
+  </tr>
+  <tr>
+    <td valign="top"><sub><b>整城鸟瞰</b> · 24 栋主楼藏在原生林冠之间，树冠桥把 18 座树站连成一张网。</sub></td>
+    <td valign="top"><sub><b>三色热气球</b> · 朝霞、暮兰、远帆分别悬在 Y115、Y130、Y147。</sub></td>
+    <td valign="top"><sub><b>云鲸号</b> · 外廓 104 × 46 格、高 64 格的双层飞艇。</sub></td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td width="33.33%"><img src="docs/assets/jungle/city-interior.jpg" alt="星图附魔厅"></td>
+    <td width="33.33%"><img src="docs/assets/jungle/city-section.jpg" alt="木墅剖面"></td>
+    <td width="33.33%"><img src="docs/assets/jungle/city-warehouse.jpg" alt="雨棚总仓"></td>
+  </tr>
+  <tr>
+    <td valign="top"><sub><b>星图附魔厅</b> · 15 个普通书架围合附魔台，屋顶是一本翻开的书。</sub></td>
+    <td valign="top"><sub><b>木墅剖面</b> · 剖切到楼层上方，从上方查看室内平面布局。</sub></td>
+    <td valign="top"><sub><b>雨棚总仓</b> · 两层 144 个货架木桶，用颜色标区。</sub></td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td width="33.33%"><img src="docs/assets/jungle/terrain-crown.jpg" alt="树冠近景"></td>
+    <td width="33.33%"><img src="docs/assets/jungle/terrain-bridge.jpg" alt="双树跨河"></td>
+    <td width="33.33%"><img src="docs/assets/jungle/terrain-cut.jpg" alt="林下剖切"></td>
+  </tr>
+  <tr>
+    <td valign="top"><sub><b>树冠近景</b> · 210 号巨树连续主干 30 格，树冠选址的参照点。</sub></td>
+    <td valign="top"><sub><b>双树跨河</b> · 195 号与 222 号相距 47.4 格，参考桥面 Y80–83。</sub></td>
+    <td valign="top"><sub><b>林下剖切</b> · 关闭树冠、拉低上限，看林下地面与河道。</sub></td>
+  </tr>
+</table>
+
+### 在线与离线打开 3D 沙盘
+
+| 沙盘 | 在线打开（推荐） | 离线文件（克隆后本地双击） | 体积 |
+|---|---|---|---|
+| **整城 · 翠境双汊林湾 R5** | **[▶ 打开整城沙盘](https://hywang-st.github.io/ai-mc-building-workflow/demo/jungle-city.html)** | `docs/demo/jungle-city.html` | 约 5.5 MB |
+| **地形 · C 区 448 × 448** | **[▶ 打开地形沙盘](https://hywang-st.github.io/ai-mc-building-workflow/demo/jungle-terrain.html)** | `docs/demo/jungle-terrain.html` | 约 5.3 MB |
+
+- **离线可用**：每个沙盘都是**单个 HTML 文件**——样式、Three.js 引擎、地形与建筑数据全部内嵌，不请求任何外部资源。在 **[项目展厅](https://hywang-st.github.io/ai-mc-building-workflow/)** 里可一键下载，断网双击打开；克隆仓库后直接打开 `docs/demo/` 下同名文件也行。
+- **操作**：左键环视、右键平移、滚轮缩放，`H` 隐藏 / 恢复界面，点小地图移动。整城沙盘按楼层进屋 / 剖面 / 外观、切换夜景、拖动高度剖切、查 33 处建筑标志与 89 块牌文；地形沙盘开关四个地形图层、调剖切上限与显示精度。
+- **渲染要求**：浏览器需支持 WebGL 2（桌面 Chrome / Edge / Safari 均可）。
+- **数据边界**：沙盘是设计源的**近似渲染**，家具、灯具、流体和光照为简化显示；正式方块状态以离线校验后的投影与游戏内实际为准。完整图集与数据见 **[项目展厅](https://hywang-st.github.io/ai-mc-building-workflow/)**。
 
 ## 这是什么
 
@@ -63,7 +179,7 @@ python3 mc.py placed 山丘小屋                  # 游戏内放完后标记
 | **改造** `renovate` | 你在游戏里采集的 `.litematic`、两个角点、世界/维度、保留要求 | 服内现状实景，先还原再在副本设计 | 只含改动区域的增量投影 |
 | **扩建** `expand` | 旧区实景 + 框外新地块的种子与坐标 | 实景优先，外围按种子推算，重点核对交界 | 新增工程与必要接缝的增量投影 |
 
-> 用 AI 时不需要自己敲这些命令——把下一节的话发给它就行。
+> 用 AI 时不需要自己敲这些命令——把下一节的话发给它就行。想先体验成品，直接回到上面的 **[在线 3D 沙盘](#在线与离线打开-3d-沙盘)**。
 
 ## 把仓库交给你的 AI
 
@@ -146,6 +262,10 @@ python3 mc.py panel --port 9000 --no-open
 ├─ mc.py                     # 唯一命令入口（doctor / new / survey / site / preview / confirm / export / …）
 ├─ AGENTS.md                 # AI 接手规程
 ├─ docs/                     # 00–09 规范文档 + 截图
+│  ├─ index.html             #   项目展厅（GitHub Pages 首页，离线可开）
+│  ├─ demo/                  #   展厅里的两个离线 3D 沙盘（单文件 HTML）
+│  ├─ assets/jungle/         #   展厅图集（勘探图 / 多层图 / 多角度 / 游戏实拍）
+│  └─ assets/                #   面板截图、流程图、Logo、示例图
 ├─ studio/                   # 工具实现
 │  ├─ env.py                 #   环境与版本自动探测
 │  ├─ terrain.py Terrain.java#   离线地形采样
@@ -167,6 +287,7 @@ python3 mc.py panel --port 9000 --no-open
 
 | 文档 | 内容 |
 |---|---|
+| **[项目展厅（在线）](https://hywang-st.github.io/ai-mc-building-workflow/)** | 翠境 · 双汊林湾完整图集、数据表与两个离线 3D 沙盘入口（源文件 `docs/index.html`） |
 | [00 工作流程](docs/00-工作流程.md) | 阶段、门槛、坐标约定、产物契约 |
 | [01 安装与部署](docs/01-安装与部署.md) | 依赖、克隆安装、环境解析顺序、把仓库交给 Agent |
 | [02 地形勘探与选址](docs/02-地形勘探与选址.md) | `survey` 参数、候选址评分、输出文件与限制 |
@@ -186,22 +307,22 @@ python3 mc.py panel --port 9000 --no-open
 - **换版本**：`DataVersion` 等从本机客户端 jar 自动读取，不写死在代码里；新版本仍需核实客户端、模组与注册表后运行 `python3 studio/smoke.py` 自检，步骤见 [08-版本适配](docs/08-版本适配.md)。
 - **三层验证要分清**：
   1. **离线格式校验**（`export` 自动完成）：GZip/NBT 读回、LitematicaBitArray 索引逐格比对、客户端注册表方块状态检查；
-  2. **近似预览**（`preview`）：阴影渲染与 Three.js 沙盘，贴图与光照和游戏有差异；
+  2. **近似预览**（`preview` / 沙盘）：阴影渲染与 Three.js 沙盘，贴图与光照和游戏有差异；
   3. **游戏内实测**：只有玩家在游戏里放下并反馈后，才能说已实测；仓库不会替你声称这一点。
 - **不保留的内容**：容器物品、告示牌文字、独立实体、红石计划刻与方块实体附加数据；材料表按直接放置的物品统计，不展开合成配方。
 - **地形是推算**：`survey` 基于本机客户端离线生成的世界，不等于服务器实测；服内可能有插件地形、跨版本生成与人工改动，放置前请用 F3 核对坐标与地面高度。
 
 ## 隐私与 git
 
-仓库只公开工具、文档、模板与这一个示例。以下内容已写入 [`.gitignore`](.gitignore)，只保留在你的电脑上：
+仓库只公开工具、文档、模板、一个示例，以及作者已同意展示的案例素材（`docs/index.html`、`docs/demo/`、`docs/assets/jungle/`，来自作者自己的作品《翠境 · 双汊林湾》）。其余个人内容已写入 [`.gitignore`](.gitignore)，只保留在你的电脑上：
 
 ```gitignore
-/projects/*                  # 你的项目全部忽略，只放行 _template/ 与 example-shore-pavilion/
-.cache/  __pycache__/  *.pyc  .venv/  .DS_Store
+/建筑/  /模组/  /projects/*   # 个人作品与项目全部忽略，只放行 _template/ 与 example-shore-pavilion/
+.cache/  .workbuddy/  __pycache__/  *.pyc  .venv/  .DS_Store
 mcstudio.json  AGENTS.local.md
 ```
 
-`git status` 里看不到自己的项目和缓存；如果想把某个作品开源，可在 `.gitignore` 里单独放行它。
+`git status` 里看不到自己的项目和缓存；如果想把某个作品开源，可在 `.gitignore` 里单独放行它。本仓库不包含任何服务器连接地址、账号、存档或聊天记录；展厅沙盘与页面均为不发起外部请求的离线文件。
 
 ## 常见问题
 
@@ -212,16 +333,20 @@ mcstudio.json  AGENTS.local.md
 | 预览图渲染失败 | 检查 `clang++` / `g++` 是否可用；只影响 PNG，不影响沙盘与导出 |
 | `sandbox.py shot` 报缺少 `playwright-core` | 可选功能，按 [studio/sandbox/README.md](studio/sandbox/README.md) 安装即可 |
 | 中文方块名显示成英文 | 本机 Prism 缺少 `zh_cn` 语言文件，只影响显示，不影响投影 |
+| 3D 沙盘打不开或黑屏 | 需要支持 WebGL 2 的桌面浏览器；手机端可打开但不保证交互体验 |
 
 ## 贡献与约定
 
 - 新构件、新方块状态映射、新版本适配、更好的排错提示都欢迎 PR。
 - 改动 `studio/` 后先跑 `python3 studio/smoke.py` 与 `python3 mc.py doctor`，确认示例项目仍能 `preview`。
-- 不要提交真实服务器地址、玩家名、存档、聊天记录或任何个人作品；示例与测试数据请用公开种子。
+- 除作者明确同意展示的展厅素材外，不要提交真实服务器地址、玩家名、存档、聊天记录或个人作品；示例与测试数据请用公开种子。
 
 ## 许可与致谢
 
 - 本项目代码与文档以 [MIT License](LICENSE) 开源。
+- 案例《翠境 · 双汊林湾》的展示图片与沙盘由作者制作并授权随仓库公开；其完整设计文件不在本仓库中。
 - [Litematica](https://github.com/maruohon/litematica) 与 [MaLiLib](https://github.com/maruohon/malilib) 是 maruohon 的第三方模组，**不包含在本仓库中**；生成和使用投影时需要在客户端里自行安装。
 - 沙盘内嵌 [Three.js](https://threejs.org/) 0.180.0（MIT，许可见 `studio/sandbox/THREE-LICENSE.txt`）。
 - 本项目与 Mojang Studios / Microsoft 无关，不包含任何游戏资源文件；所有方块数据均从你本机的正版客户端读取。
+
+<p align="center"><sub><a href="https://hywang-st.github.io/ai-mc-building-workflow/demo/jungle-city.html">▶ 现在就去 3D 沙盘里逛逛</a> · <a href="#ai-自动-mc-建筑工作流">回到顶部</a></sub></p>

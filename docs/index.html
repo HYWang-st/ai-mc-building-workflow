@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>翠境 · 双汊林湾 — AI 自动 MC 建筑工作流 · 项目展厅</title>
+<meta name="description" content="AI 自动 MC 建筑工作流的真实项目展厅：从离线地形勘探、自动选址，到可交互的 3D 沙盘、整城投影与游戏内实拍。">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#071917; --bg2:#0a2320; --panel:#0d2824; --line:rgba(255,255,255,.1);
+    --ink:#f4f1e6; --muted:#a3c2b8; --dim:#7fa197; --gold:#f1d295; --gold2:#ffdf9f;
+    --mint:#8fe0d0; --teal:#0d766e;
+    --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    --serif:"Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{color:var(--gold2)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* nav */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s,backdrop-filter .3s}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:700;letter-spacing:.5px;white-space:nowrap}
+  .brand img{width:30px;height:30px}
+  .brand small{color:var(--muted);font-weight:400;letter-spacing:1px;margin-left:2px}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:14px}
+  .nav-links a{color:rgba(244,241,230,.82)}
+  .nav-links a:hover{color:var(--gold)}
+  .nav-links a.gh{border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px}
+  .nav.scrolled{background:rgba(6,22,20,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.07)}
+  @media(max-width:900px){.nav-links a:not(.gh){display:none}}
+  @media(max-width:640px){
+    .nav .wrap{padding:0 16px;height:60px}
+    .nav .brand{font-size:14px;gap:8px}
+    .nav .brand img{width:26px;height:26px}
+    .nav .brand small{display:none}
+    .nav-links .gh{padding:5px 13px;font-size:13px}
+    .wrap{padding:0 20px}
+  }
+
+  /* hero */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:url("assets/jungle/city-skyline.jpg") center 38%/cover no-repeat;transform:scale(1.04);animation:drift 26s ease-in-out infinite alternate}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+    linear-gradient(180deg,rgba(4,17,16,.62) 0%,rgba(4,17,16,.18) 34%,rgba(4,17,16,.52) 68%,var(--bg) 100%),
+    radial-gradient(120% 80% at 18% 72%,rgba(4,17,16,.68),transparent 62%)}
+  @keyframes drift{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.4%,-1.2%,0)}}
+  .hero-inner{position:relative;z-index:2;padding:150px 0 56px}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:2.5px;color:var(--gold);text-transform:uppercase;margin:0 0 22px}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+  .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(46px,7.4vw,92px);line-height:1.06;letter-spacing:4px;margin:0 0 20px;text-wrap:balance}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lede{max-width:640px;font-size:clamp(16px,1.6vw,19px);line-height:1.85;color:rgba(244,241,230,.86);margin:0 0 30px}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px}
+  .hero-chips span{font-size:12.5px;letter-spacing:.4px;color:#d9e9e1;background:rgba(10,38,34,.55);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:5px 12px;border-radius:999px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15px;letter-spacing:.3px;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s;border:1px solid transparent}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:#12271f;box-shadow:0 10px 30px rgba(241,210,149,.25)}
+  .btn-gold:hover{background:var(--gold2);color:#12271f}
+  .btn-ghost{color:var(--ink);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.05);backdrop-filter:blur(8px)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .hero-note{margin:14px 0 0;font-size:12.5px;color:rgba(244,241,230,.62)}
+
+  .stats{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(7,25,23,.2),var(--bg))}
+  .stats .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding-top:26px;padding-bottom:30px}
+  .stat b{display:block;font-family:var(--serif);font-size:clamp(22px,2.4vw,32px);color:var(--gold);line-height:1.2;letter-spacing:.5px}
+  .stat span{display:block;font-size:12px;color:var(--muted);letter-spacing:.6px;margin-top:4px}
+  @media(max-width:860px){.stats .wrap{grid-template-columns:repeat(3,1fr);row-gap:18px}}
+
+  /* sections */
+  section{padding:96px 0 0}
+  section[id]{scroll-margin-top:78px}
+  .kicker{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:2px;color:var(--gold);margin:0 0 16px}
+  .kicker i{font-style:normal;font-family:var(--serif);font-size:15px;color:rgba(241,210,149,.65)}
+  h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4vw,46px);line-height:1.25;letter-spacing:1.5px;margin:0 0 16px}
+  .lede{font-size:16.5px;line-height:1.95;color:var(--muted);max-width:820px;margin:0 0 34px}
+  .lede b{color:var(--ink);font-weight:600}
+  .note{font-size:12.5px;color:var(--dim);margin-top:12px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:820px){.two{grid-template-columns:1fr}}
+
+  .fig{margin:0;border-radius:18px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.28)}
+  .fig a,.fig .imgbox{display:block;overflow:hidden}
+  .fig img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .fig:hover img{transform:scale(1.025)}
+  .fig figcaption{padding:14px 18px 16px;font-size:13px;line-height:1.7;color:var(--muted);border-top:1px solid var(--line)}
+  .fig figcaption b{display:block;color:var(--ink);font-size:14px;font-weight:600;margin-bottom:2px;letter-spacing:.3px}
+  .fig figcaption b::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:9px;vertical-align:2px}
+
+  /* sandbox cards */
+  .card{display:grid;grid-template-columns:1.18fr .82fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#0d2925,#0a201d);box-shadow:0 24px 60px rgba(0,0,0,.32);margin-bottom:24px}
+  .card.flip{grid-template-columns:.82fr 1.18fr}
+  .card.flip .card-media{order:2}
+  .card-media{position:relative;overflow:hidden;min-height:340px;background:#081b18}
+  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .card:hover .card-media img{transform:scale(1.03)}
+  .card-body{padding:34px 34px 30px;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;align-self:flex-start;font-size:11.5px;letter-spacing:2px;color:var(--gold);border:1px solid rgba(241,210,149,.4);border-radius:999px;padding:3px 11px;margin-bottom:14px}
+  .card h3{font-family:var(--serif);font-size:clamp(24px,2.4vw,31px);letter-spacing:1px;margin:0 0 10px;line-height:1.3}
+  .card p{margin:0 0 16px;font-size:14.5px;line-height:1.85;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 22px;padding:0;list-style:none}
+  .chips li{font-size:12px;color:#d6e8df;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);padding:4px 10px;border-radius:8px}
+  .card-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .card-actions .btn{padding:10px 19px;font-size:14px}
+  .dl{font-size:12.5px;color:var(--muted);border-bottom:1px dashed rgba(255,255,255,.28);padding-bottom:1px}
+  .dl:hover{color:var(--gold);border-color:var(--gold)}
+  @media(max-width:900px){.card,.card.flip{grid-template-columns:1fr}.card.flip .card-media{order:0}.card-media{min-height:0;aspect-ratio:16/10}.card-body{padding:26px 22px 24px}}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+  .shot{grid-column:span 6;position:relative;display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);cursor:zoom-in;text-align:left;font:inherit;color:inherit;transition:transform .25s,border-color .25s,box-shadow .25s}
+  .shot:hover{transform:translateY(-4px);border-color:rgba(241,210,149,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .shot img{width:100%;height:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+  .shot:hover img{transform:scale(1.04)}
+  .shot .cap{display:block;padding:12px 16px 14px;font-size:13px;line-height:1.65;color:var(--muted);border-top:1px solid var(--line);background:rgba(8,27,24,.72)}
+  .shot .cap b{color:var(--ink);font-weight:600;margin-right:6px}
+  .span7{grid-column:span 7}.span5{grid-column:span 5}.span4{grid-column:span 4}.span8{grid-column:span 8}
+  @media(max-width:900px){.gallery{grid-template-columns:1fr 1fr}.gallery .shot{grid-column:span 1!important}}
+  @media(max-width:580px){.gallery{grid-template-columns:1fr}}
+
+  /* in-game */
+  .ingame-lead{margin-bottom:22px}
+  .ingame-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+  @media(max-width:820px){.ingame-grid{grid-template-columns:1fr}}
+
+  /* data */
+  .data-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:start}
+  @media(max-width:900px){.data-wrap{grid-template-columns:1fr}}
+  .facts{border-top:1px solid var(--line)}
+  .facts div{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:13px 2px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.7}
+  .facts dt{color:var(--dim);letter-spacing:.4px}
+  .facts dd{margin:0;color:var(--ink)}
+  .facts dd em{font-style:normal;color:var(--gold)}
+  .panel-box{border:1px solid var(--line);border-radius:18px;padding:26px 26px 24px;background:linear-gradient(165deg,#0e2b27,#091f1c)}
+  .panel-box h3{font-family:var(--serif);font-size:21px;margin:0 0 12px;letter-spacing:.6px;color:var(--gold)}
+  .panel-box p,.panel-box li{font-size:13.5px;line-height:1.85;color:var(--muted)}
+  .panel-box p{margin:0 0 10px}
+  .panel-box ul{margin:0;padding-left:18px}
+  .panel-box li{margin-bottom:6px}
+  .panel-box b{color:var(--ink);font-weight:600}
+
+  /* footer */
+  footer{margin-top:110px;border-top:1px solid var(--line);background:linear-gradient(180deg,#061614,#04100f);padding:52px 0 34px}
+  .foot{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:start}
+  .foot .brand{font-size:17px;margin-bottom:12px}
+  .foot p{font-size:13.5px;color:var(--muted);line-height:1.85;max-width:520px;margin:0}
+  .foot-links{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:14px}
+  .foot-links a{color:rgba(244,241,230,.82)}
+  .foot-links a:hover{color:var(--gold)}
+  .fine{margin:34px auto 0;font-size:12px;color:#5f7f77;line-height:1.8}
+  @media(max-width:760px){.foot{grid-template-columns:1fr}}
+
+  /* lightbox */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(3,12,11,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 20px 24px;opacity:0;transition:opacity .22s}
+  .lb[hidden]{display:none}
+  .lb.open{opacity:1}
+  .lb img{max-width:min(1500px,94vw);max-height:80vh;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+  .lb p{margin:18px 0 0;font-size:14px;color:var(--muted);max-width:900px;text-align:center;line-height:1.7}
+  .lb button{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+  .lb button:hover{background:rgba(241,210,149,.9);color:#12271f}
+
+  /* reveal */
+  .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .hero-bg{animation:none}
+    .js .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+  .up{position:fixed;right:20px;bottom:20px;z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(8,28,25,.8);color:var(--gold);font-size:16px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(8px)}
+  .up.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/logo.svg" alt="">AI 自动 MC 建筑工作流 <small>展厅</small></a>
+    <div class="nav-links">
+      <a href="#terrain">勘探选址</a>
+      <a href="#sandbox">3D 沙盘</a>
+      <a href="#gallery">多角度图集</a>
+      <a href="#ingame">游戏实拍</a>
+      <a href="#data">数据</a>
+      <a class="gh" href="https://github.com/HYWang-st/ai-mc-building-workflow" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="翠境 · 双汊林湾 天际线：云鲸号飞艇与热气球悬在雨林树冠之上"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">AI 自动 MC 建筑工作流 · 真实项目展厅</p>
+    <h1>翠境 · <em>双汊林湾</em></h1>
+    <p class="lede">从一行种子，到一座长在雨林树冠上的城。离线勘探、自动选址、方块设计、可交互 3D 沙盘、确认、整城投影，直到游戏内落成 —— 全部由同一份可编辑的设计源驱动。</p>
+    <div class="hero-chips">
+      <span>Minecraft Java 26.3</span>
+      <span>新建模式</span>
+      <span>448 × 448 格勘探</span>
+      <span>24 栋主楼 · 44 个功能层</span>
+      <span>18 座树站 · 26 段树冠桥</span>
+      <span>整城投影 R5</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-gold" href="demo/jungle-city.html">▶ 打开 3D 整城沙盘</a>
+      <a class="btn btn-ghost" href="demo/jungle-terrain.html">打开地形沙盘</a>
+      <a class="btn btn-ghost" href="https://github.com/HYWang-st/ai-mc-building-workflow" target="_blank" rel="noopener">项目仓库 ↗</a>
+    </div>
+    <p class="hero-note">3D 沙盘是单个离线 HTML 文件：断网可用、无需安装，推荐桌面 Chrome / Edge（需要 WebGL 2）。</p>
+  </div>
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><b>448×448</b><span>核心区初采 / 格</span></div>
+      <div class="stat"><b>400×368</b><span>整城设计范围 / 格</span></div>
+      <div class="stat"><b>24 栋</b><span>主楼 · 44 个功能层</span></div>
+      <div class="stat"><b>18 · 26</b><span>树站 · 树冠桥</span></div>
+      <div class="stat"><b>89 块</b><span>门牌与路牌</span></div>
+      <div class="stat"><b>47 处</b><span>沙盘景点定位</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 01 勘探 -->
+  <section id="terrain" class="wrap">
+    <div class="reveal">
+      <p class="kicker"><i>01</i> 离线地形勘探与自动选址</p>
+      <h2>先读懂一片雨林</h2>
+      <p class="lede">在 Java 26.3 的原版生成器上离线重建 <b>16,384 × 16,384 格</b>的群系采样，初筛 <b>1,048,576 个样点</b>；再对四处河岸候选地各做 <b>448 × 448 格、784 个区块</b>的完整体素采样。评分看丛林与竹林覆盖、河流占比、平地与 2×2 粗树干密度，选址只读离线数据，不改动任何存档。</p>
+    </div>
+    <div class="two reveal">
+      <figure class="fig">
+        <div class="imgbox"><img src="assets/jungle/map-full.jpg" alt="双汊林湾全域地形定位图" loading="lazy"></div>
+        <figcaption><b>全域定位图</b>周边 1024 × 1024 格地表重采：深绿为丛林，黄绿为竹林，金色方框是 448 × 448 核心区，金点是西岸起步地。</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="imgbox"><img src="assets/jungle/map-sites.jpg" alt="四处河岸候选地对照图" loading="lazy"></div>
+        <figcaption><b>四址对照</b>A / B / C / D 四处河岸候选，标出起步地、扩展样区、2×2 大树、水域与遗迹；最终选定 C 区双汊林湾。</figcaption>
+      </figure>
+    </div>
+    <p class="note reveal">地形为按种子离线推算，不代表任何在线世界的实际方块；正式施工前需要在游戏内核对坐标与高度。</p>
+  </section>
+
+  <!-- 02 沙盘 -->
+  <section id="sandbox" class="wrap">
+    <div class="reveal">
+      <p class="kicker"><i>02</i> Studio 3D · 离线交互沙盘</p>
+      <h2>一座可以走进去的沙盘</h2>
+      <p class="lede">设计源生成的不是静态效果图，而是一个完整的离线 3D 场景。拖动环视、贴着树冠飞行、按楼层进屋、拉低剖切看结构；沙盘与最终投影共用同一份方块设计源，确认前不产生任何投影文件。</p>
+    </div>
+
+    <article class="card reveal">
+      <div class="card-media"><a href="demo/jungle-city.html"><img src="assets/jungle/city-sandbox.jpg" alt="整城 3D 沙盘界面截图" loading="lazy"></a></div>
+      <div class="card-body">
+        <span class="tag">整城沙盘 · R5</span>
+        <h3>翠境 · 双汊林湾</h3>
+        <p>47 处景点一键直达；33 处建筑标志、89 块牌文可查；44 个功能楼层随时进去看「室内 / 剖面 / 外观」。还能切换昼夜、开关原生林与水面倒影、拖动高度剖切。</p>
+        <ul class="chips">
+          <li>47 处景点</li><li>44 个功能层</li><li>33 处建筑标志</li><li>89 块牌文</li><li>18 座树站</li><li>高度剖切</li><li>昼夜 / 倒影</li><li>206.6 万面实时渲染</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-gold" href="demo/jungle-city.html">▶ 打开整城沙盘</a>
+          <a class="dl" href="demo/jungle-city.html" download>下载离线 HTML（约 5.5 MB）</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card flip reveal">
+      <div class="card-media"><a href="demo/jungle-terrain.html"><img src="assets/jungle/terrain-ui.jpg" alt="地形 3D 沙盘界面截图" loading="lazy"></a></div>
+      <div class="card-body">
+        <span class="tag">地形沙盘 · C 区初采</span>
+        <h3>双汊林湾 · 448 × 448</h3>
+        <p>把 448 × 448 格的天然地形按方块还原成可交互场景：树冠、树干与竹、水面、藤蔓四个图层独立开关；拖动剖切上限即可看林下地表与河床起伏；显示精度可在自动 / 轻量 / 逐格之间切换。</p>
+        <ul class="chips">
+          <li>4 个地形图层</li><li>剖切上限</li><li>自动 / 轻量 / 逐格</li><li>小地图点击移动</li><li>单击查点</li><li>吊桥参考线</li>
+        </ul>
+        <div class="card-actions">
+          <a class="btn btn-gold" href="demo/jungle-terrain.html">▶ 打开地形沙盘</a>
+          <a class="dl" href="demo/jungle-terrain.html" download>下载离线 HTML（约 5.3 MB）</a>
+        </div>
+      </div>
+    </article>
+
+    <div class="two reveal">
+      <figure class="fig">
+        <div class="imgbox"><img src="assets/jungle/city-floor.jpg" alt="沙盘内按楼层查看并切换到剖面模式" loading="lazy"></div>
+        <figcaption><b>多层级 · 进层看功能</b>选择「星图附魔厅 · 1层」后切到「剖面」，剖面默认切在楼层上方四格，高度滑块可拖动。</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="imgbox"><img src="assets/jungle/terrain-layers.jpg" alt="地形沙盘关闭树冠并拉低剖切上限" loading="lazy"></div>
+        <figcaption><b>图层与剖切 · 看林下地表</b>关闭「树冠」并把剖切上限拉到 Y70，河床、岸线与林下地形直接显现。</figcaption>
+      </figure>
+    </div>
+    <div class="two reveal" style="margin-top:22px">
+      <figure class="fig">
+        <div class="imgbox"><img src="assets/jungle/city-night.jpg" alt="整城沙盘夜景模式" loading="lazy"></div>
+        <figcaption><b>夜景模式</b>一键切换日夜：灯笼、菌光体与窗格亮起，水面保留倒影开关。</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="imgbox"><img src="assets/jungle/city-ship-ui.jpg" alt="整城沙盘中查看云鲸号飞艇" loading="lazy"></div>
+        <figcaption><b>飞艇 · 登艇视角</b>「飞艇 / 客舱 / 驾驶室 / 双层剖面」各有专属机位；客舱 16 个床位，内梯直上观景甲板。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 画廊 -->
+  <section id="gallery" class="wrap">
+    <div class="reveal">
+      <p class="kicker"><i>03</i> 绕着看，钻进去看</p>
+      <h2>多角度 · 多层级 · 多功能</h2>
+      <p class="lede">同一份沙盘，既能拉到整城鸟瞰，也能钻进附魔厅、切开木墅看平面。点任意图片可以放大查看。</p>
+    </div>
+    <div class="gallery reveal">
+      <button class="shot span7" type="button" data-full="assets/jungle/city-overview.jpg" data-cap="整城鸟瞰 · 24 栋主楼藏在原生林冠之间，树冠桥把 18 座树站连成一张网。">
+        <img src="assets/jungle/city-overview.jpg" alt="整城鸟瞰" loading="lazy">
+        <span class="cap"><b>整城鸟瞰</b>24 栋主楼藏在原生林冠之间，树冠桥把 18 座树站连成一张网。</span>
+      </button>
+      <button class="shot span5" type="button" data-full="assets/jungle/city-balloons.jpg" data-cap="三色热气球 · 朝霞、暮兰、远帆三只气球悬在树冠之上，属于整城沙盘的「升空」视角。">
+        <img src="assets/jungle/city-balloons.jpg" alt="三色热气球" loading="lazy">
+        <span class="cap"><b>三色热气球</b>朝霞、暮兰、远帆悬在树冠之上。</span>
+      </button>
+      <button class="shot span5" type="button" data-full="assets/jungle/city-airship.jpg" data-cap="云鲸号 · 104 × 46 格、高 64 格的双层飞艇；船艏朝东，客舱有 16 个床位。">
+        <img src="assets/jungle/city-airship.jpg" alt="云鲸号飞艇" loading="lazy">
+        <span class="cap"><b>云鲸号</b>104 × 46 格、高 64 格的双层飞艇，客舱 16 床。</span>
+      </button>
+      <button class="shot span7" type="button" data-full="assets/jungle/city-interior.jpg" data-cap="星图附魔厅 · 15 个普通书架围合附魔台，屋顶造型是一本翻开的书。">
+        <img src="assets/jungle/city-interior.jpg" alt="星图附魔厅" loading="lazy">
+        <span class="cap"><b>星图附魔厅</b>15 个书架围合附魔台，屋顶是一本翻开的书。</span>
+      </button>
+      <button class="shot span6" type="button" data-full="assets/jungle/city-section.jpg" data-cap="木墅剖面 · 把高度剖切到楼层上方，直接从上方查看室内平面布局。">
+        <img src="assets/jungle/city-section.jpg" alt="木墅剖面" loading="lazy">
+        <span class="cap"><b>木墅剖面</b>剖切到楼层上方，从上方查看室内平面。</span>
+      </button>
+      <button class="shot span6" type="button" data-full="assets/jungle/city-warehouse.jpg" data-cap="雨棚总仓 · 两层共 144 个货架木桶，用颜色标区，另设工作台与末影箱。">
+        <img src="assets/jungle/city-warehouse.jpg" alt="雨棚总仓" loading="lazy">
+        <span class="cap"><b>雨棚总仓</b>两层 144 个货架木桶，用颜色标区。</span>
+      </button>
+      <button class="shot span4" type="button" data-full="assets/jungle/terrain-crown.jpg" data-cap="树冠近景 · 210 号巨树连续主干 30 格，适合研究树冠建筑与树屋的高度与视野。">
+        <img src="assets/jungle/terrain-crown.jpg" alt="树冠近景" loading="lazy">
+        <span class="cap"><b>树冠近景</b>210 号巨树主干高 30 格，树冠选址的参照点。</span>
+      </button>
+      <button class="shot span4" type="button" data-full="assets/jungle/terrain-bridge.jpg" data-cap="双树跨河 · 195 号与 222 号都有 26 格连续主干，中心相距 47.4 格，参考桥面 Y80–83。">
+        <img src="assets/jungle/terrain-bridge.jpg" alt="双树跨河" loading="lazy">
+        <span class="cap"><b>双树跨河</b>195 号与 222 号相距 47.4 格，参考桥面 Y80–83。</span>
+      </button>
+      <button class="shot span4" type="button" data-full="assets/jungle/terrain-cut.jpg" data-cap="林下剖切 · 在双树视角关闭树冠、拉低上限，看林下地面与河道的位置关系。">
+        <img src="assets/jungle/terrain-cut.jpg" alt="林下剖切" loading="lazy">
+        <span class="cap"><b>林下剖切</b>关闭树冠、拉低上限，看林下地面与河道。</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 04 游戏内 -->
+  <section id="ingame" class="wrap">
+    <div class="reveal">
+      <p class="kicker"><i>04</i> 游戏内实拍</p>
+      <h2>最后，它在游戏里</h2>
+      <p class="lede">沙盘看稿通过、确认版本并导出投影之后，这座城出现在 Minecraft Java 26.3 的世界里。以下三张为游戏内玩家视角实拍（2026-12-26），从白昼到入夜。</p>
+    </div>
+    <figure class="fig reveal ingame-lead">
+      <div class="imgbox"><img src="assets/jungle/game-dusk.jpg" alt="游戏内黄昏实拍：树冠桥网、灯笼与热气球剪影" loading="lazy"></div>
+      <figcaption><b>黄昏 · 树冠桥网与落日</b>木梯沿树南侧而上，桥网在树冠间穿行；远处是烧起的天际线。</figcaption>
+    </figure>
+    <div class="ingame-grid reveal">
+      <figure class="fig">
+        <div class="imgbox"><img src="assets/jungle/game-day.jpg" alt="游戏内白昼实拍：树冠步道、紫色热气球与远处的宫殿" loading="lazy"></div>
+        <figcaption><b>白昼 · 树冠步道</b>木栏、灯笼与枝叶围成的步道，视线越过树冠落在宫殿屋檐上。</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="imgbox"><img src="assets/jungle/game-night.jpg" alt="游戏内夜景实拍：整城灯火、热气球与飞艇在夜空下" loading="lazy"></div>
+        <figcaption><b>入夜 · 万家灯火</b>整城灯光亮起，三只热气球与云鲸号悬在夜空下。</figcaption>
+      </figure>
+    </div>
+    <p class="note reveal">截图保留游戏内小地图与快捷栏界面；仅做尺寸缩放与 JPEG 压缩。沙盘画面为浏览器近似渲染，与游戏内光照和细节存在差异。</p>
+  </section>
+
+  <!-- 05 数据 -->
+  <section id="data" class="wrap">
+    <div class="reveal">
+      <p class="kicker"><i>05</i> 数据与边界</p>
+      <h2>这套流程交付了什么</h2>
+      <p class="lede">下面每一个数字都来自项目里可复核的产物：勘探数据、场景记录、投影导出与校验报告。</p>
+    </div>
+    <div class="data-wrap reveal">
+      <dl class="facts">
+        <div><dt>版本链</dt><dd>Minecraft Java <em>26.3</em> · DataVersion <em>5023</em> · Litematica <em>0.29.2</em> · 投影格式 7.1</dd></div>
+        <div><dt>选址过程</dt><dd>初筛 1,048,576 样点 → 4 处候选各 448 × 448 格 → 选定 C 区双汊林湾</dd></div>
+        <div><dt>整城范围</dt><dd>X −5984…−5585，Z −4320…−3953（400 × 368 格），Y 35…319（285 格高）</dd></div>
+        <div><dt>建筑规模</dt><dd>24 栋主楼 · 44 个功能楼层 · 47 处景点 · 18 座树站 · 26 段树冠桥</dd></div>
+        <div><dt>云鲸号</dt><dd>外廓 104 × 46 格、高 64 格（Y 256…319），客舱 16 床</dd></div>
+        <div><dt>门牌与路牌</dt><dd>89 块：29 块悬挂门牌 + 60 块普通牌，纯文本、染色与发光信息写入投影</dd></div>
+        <div><dt>整城投影</dt><dd>43 个内部区域，<em>1,463,719</em> 格非空气 + <em>9,382,204</em> 格空气</dd></div>
+        <div><dt>离线检查</dt><dd>26 段桥 / 18 站 / 36 列梯可达；313 个设备与货架位；16,460 格光照采样（85 个地灯，最远 11 步）</dd></div>
+        <div><dt>沙盘文件</dt><dd>整城约 5.5 MB、地形约 5.3 MB，均为单文件离线 HTML，不发起任何外部请求</dd></div>
+      </dl>
+      <aside class="panel-box">
+        <h3>三层验证，分开说</h3>
+        <p><b>离线格式校验</b>：投影导出自动完成 GZip / NBT 读回、LitematicaBitArray 位数组逐格比对与客户端注册表方块状态检查。</p>
+        <p><b>近似预览与沙盘</b>：本页的两个沙盘与浏览器渲染图属于近似显示；家具、灯具、流体与光照为简化造型，不能当作实际游戏状态。</p>
+        <p><b>游戏内实拍</b>：第 04 节三张为 Java 26.3 客户端内画面，记录同一地块建成后的效果；投影的离线校验与游戏内逐项复核分开记录。</p>
+        <h3 style="margin-top:22px">自己打开沙盘</h3>
+        <ul>
+          <li>点击第 02 节的按钮在线打开，或下载单个 HTML 双击离线打开；</li>
+          <li>拖左键环视、右键平移、滚轮缩放；<b>H</b> 键隐藏 / 恢复界面；</li>
+          <li>整城沙盘支持按楼层进屋、切换剖面、夜景和高度剖切；</li>
+          <li>地形沙盘可开关四个地形图层、拖动剖切上限与切换显示精度。</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="brand" href="#top"><img src="assets/logo.svg" alt="">AI 自动 MC 建筑工作流</a>
+      <p>工具 + 规范。把游戏版本和种子交给 AI，按阶段走完离线勘探、自动选址、方块设计、交互沙盘、确认、投影导出与游戏内放置；人用面板看稿，AI 用同一份数据接手。</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/HYWang-st/ai-mc-building-workflow" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+      <a href="https://github.com/HYWang-st/ai-mc-building-workflow/blob/main/README.md" target="_blank" rel="noopener">项目 README ↗</a>
+      <a href="https://github.com/HYWang-st/ai-mc-building-workflow/blob/main/docs/00-%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B.md" target="_blank" rel="noopener">工作流程 ↗</a>
+      <a href="https://github.com/HYWang-st/ai-mc-building-workflow/blob/main/docs/04-%E6%B2%99%E7%9B%98%E7%9C%8B%E7%A8%BF.md" target="_blank" rel="noopener">沙盘看稿 ↗</a>
+      <a href="https://github.com/HYWang-st/ai-mc-building-workflow/blob/main/docs/05-%E6%8A%95%E5%BD%B1%E5%AF%BC%E5%87%BA%E4%B8%8E%E6%A0%A1%E9%AA%8C.md" target="_blank" rel="noopener">导出与校验 ↗</a>
+      <a href="https://github.com/HYWang-st/ai-mc-building-workflow/blob/main/docs/06-%E6%B8%B8%E6%88%8F%E5%86%85%E6%94%BE%E7%BD%AE.md" target="_blank" rel="noopener">游戏内放置 ↗</a>
+    </div>
+  </div>
+  <p class="fine wrap">案例展厅：翠境 · 双汊林湾（整城 R5）。页面、图片与两个沙盘均为离线文件，不包含任何服务器地址、账号、存档或聊天记录。本项目与 Mojang Studios / Microsoft 无关。</p>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="图片预览" hidden>
+  <button id="lbClose" type="button" aria-label="关闭预览">×</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
+
+<button class="up" id="up" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var nav=document.getElementById('nav'), up=document.getElementById('up');
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    nav.classList.toggle('scrolled', y>24);
+    up.classList.toggle('show', y>700);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  up.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+
+  var items=[].slice.call(document.querySelectorAll('.reveal'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    items.forEach(function(el){ io.observe(el); });
+  } else { items.forEach(function(el){ el.classList.add('in'); }); }
+
+  var lb=document.getElementById('lb'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+  function openLb(src, cap){
+    lbImg.src=src; lbImg.alt=cap||''; lbCap.textContent=cap||'';
+    lb.hidden=false; requestAnimationFrame(function(){ lb.classList.add('open'); });
+    document.body.style.overflow='hidden';
+    document.getElementById('lbClose').focus();
+  }
+  function closeLb(){
+    lb.classList.remove('open'); document.body.style.overflow='';
+    window.setTimeout(function(){ lb.hidden=true; lbImg.src=''; }, 200);
+  }
+  [].slice.call(document.querySelectorAll('.shot')).forEach(function(b){
+    b.addEventListener('click', function(){ openLb(b.getAttribute('data-full'), b.getAttribute('data-cap')); });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target===lb) closeLb(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && !lb.hidden) closeLb(); });
+})();
+</script>
+</body>
+</html>
